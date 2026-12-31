@@ -1,32 +1,16 @@
-# Cartagena Colombia Radio — primera versión
+# Cartagena Colombia Radio — borrador de integración Caster.fm
 
-Página estática para GitHub Pages. No incluye un servidor de audio: el botón abre el enlace público de VirtualDJ en otra pestaña.
+Esta copia propone reemplazar el enlace que abría VirtualDJ por el widget HTML5 de Caster.fm dentro de la página.
 
-## Publicar gratis con GitHub Pages
+## Archivos
 
-1. En GitHub, crea un repositorio público llamado `willy-laza-radio`.
-2. Sube `index.html`, `styles.css` y `script.js` a la raíz del repositorio.
-3. Abre **Settings → Pages**.
-4. En **Build and deployment**, elige **Deploy from a branch**.
-5. Selecciona la rama `main` y la carpeta `/ (root)`, y guarda.
-6. Espera a que GitHub Pages publique el sitio. La dirección será:
-   `https://TU-USUARIO.github.io/willy-laza-radio/`
+- `index.html`: añade el reproductor de Caster.fm y actualiza los textos de ayuda.
+- `styles.css`: conserva el diseño existente y define el espacio responsivo del reproductor.
+- `script.js`: conserva la actualización del año del pie de página.
 
-## Enlace de VirtualDJ
+## Notas
 
-El botón está configurado con el enlace público que aparece en la captura:
-`https://virtualdj.com/broadcast/user26278035`
-
-Si VirtualDJ te entrega otro enlace en futuras transmisiones, cambia el `href` del botón en `index.html`.
-
-## Importante sobre el audio
-
-Esta versión abre el reproductor oficial de VirtualDJ en una pestaña nueva. No intenta incrustar el reproductor HTTP dentro de GitHub Pages HTTPS, porque el navegador puede bloquearlo por contenido mixto o por las restricciones del reproductor.
-
-La transmisión directa de VirtualDJ usa conexiones entrantes al puerto TCP 8000. VirtualDJ indica que puede ser necesario permitirlo en el firewall y configurar port forwarding en el router. Comprueba la conectividad con la transmisión activa antes de compartir el enlace con oyentes.
-
-## Personalización
-
-- Textos, programa y enlace: `index.html`
-- Colores, tamaños y diseño: `styles.css`
-- Año del pie de página: `script.js`
+- El widget usa el token público y carga el reproductor desde `cdn.cloud.caster.fm` por HTTPS.
+- Los oyentes deben pulsar reproducir; el navegador normalmente no permite audio automático.
+- El plan gratuito de Caster.fm permite hasta 96 Kbps. BUTT debe seguir transmitiendo MP3 a 96 Kbps o menos.
+- Este borrador no modifica ni publica el repositorio de GitHub Pages.
