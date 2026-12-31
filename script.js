@@ -12,6 +12,10 @@ const statusDotNode = document.getElementById("status-dot");
 const recentNode = document.getElementById("recent");
 const recentListNode = document.getElementById("recent-list");
 let lastArtworkKey = "";
+let lastTitle = "";
+let failedRefreshes = 0;
+let refreshing = false;
+const refreshInterval = 5000;
 
 function getCurrentStream(data) {
   const stats = Array.isArray(data)
@@ -116,13 +120,18 @@ function renderRecent(stream, currentTitle) {
 }
 
 async function refreshNowPlaying() {
+  if (refreshing) return;
+  refreshing = true;
   try {
-    const response = await fetch(statusUrl, { cache: "no-store" });
+    const response = await fetch(statusUrl, { cache: "no-store", signal: AbortSignal.timeout(8000) });
     if (!response.ok) throw new Error(`HTTP ${response.status}`);
     const data = await response.json();
     const stream = getCurrentStream(data);
     const currentTitle = stream?.["display-title"] || stream?.metadata?.x_icy_title || "";
     if (!currentTitle) throw new Error("No current track metadata");
+    failedRefreshes = 0;
+    if (currentTitle === lastTitle) return;
+    lastTitle = currentTitle;
 
     const track = splitTrack(currentTitle);
     artistNode.textContent = track.artist || "Cartagena Colombia Radio";
@@ -134,6 +143,10 @@ async function refreshNowPlaying() {
     renderRecent(stream, currentTitle);
     void refreshArtwork(track);
   } catch {
+    // Un fallo aislado no borra la canción que ya se muestra.
+    failedRefreshes += 1;
+    if (lastTitle && failedRefreshes < 3) return;
+    lastTitle = "";
     statusNode.textContent = "Sin información de la señal";
     statusDotNode.classList.remove("is-live");
     artistNode.textContent = "Cartagena Colombia Radio";
@@ -143,8 +156,13 @@ async function refreshNowPlaying() {
     artworkLinkNode.hidden = true;
     placeholderNode.hidden = false;
     lastArtworkKey = "";
+  } finally {
+    refreshing = false;
   }
 }
 
 refreshNowPlaying();
-window.setInterval(refreshNowPlaying, 15000);
+window.setInterval(refreshNowPlaying, refreshInterval);
+document.addEventListener("visibilitychange", () => {
+  if (!document.hidden) void refreshNowPlaying();
+});
