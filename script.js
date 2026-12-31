@@ -8,6 +8,9 @@ const statusNode = document.getElementById("now-playing-status");
 const artworkLinkNode = document.getElementById("now-playing-artwork-link");
 const artworkNode = document.getElementById("now-playing-artwork");
 const placeholderNode = document.getElementById("now-playing-placeholder");
+const statusDotNode = document.getElementById("status-dot");
+const recentNode = document.getElementById("recent");
+const recentListNode = document.getElementById("recent-list");
 let lastArtworkKey = "";
 
 function getCurrentStream(data) {
@@ -82,7 +85,7 @@ async function refreshArtwork(track) {
       artworkLinkNode.hidden = true;
       placeholderNode.hidden = false;
     };
-    artworkNode.src = match.artworkUrl100;
+    artworkNode.src = match.artworkUrl100.replace("100x100", "300x300");
     artworkNode.alt = `Carátula de ${track.artist} — ${track.title}${track.remix ? ` (${track.remix})` : ""}`;
     artworkLinkNode.href = match.trackViewUrl;
     artworkLinkNode.hidden = false;
@@ -90,6 +93,26 @@ async function refreshArtwork(track) {
   } catch {
     // Keep the station artwork placeholder when no exact catalog match is available.
   }
+}
+
+function renderRecent(stream, currentTitle) {
+  const tracks = stream?.playlist?.playlist?.track;
+  const recent = (Array.isArray(tracks) ? tracks : [])
+    .map((entry) => entry?.title)
+    .filter((title) => title && title !== currentTitle)
+    .slice(-3)
+    .reverse();
+  recentListNode.replaceChildren(...recent.map((rawTitle) => {
+    const track = splitTrack(rawTitle);
+    const item = document.createElement("li");
+    const title = document.createElement("strong");
+    const artist = document.createElement("span");
+    title.textContent = track.title + (track.remix ? ` (${track.remix})` : "");
+    artist.textContent = ` ${track.artist}`;
+    item.append(title, artist);
+    return item;
+  }));
+  recentNode.hidden = recent.length === 0;
 }
 
 async function refreshNowPlaying() {
@@ -106,10 +129,20 @@ async function refreshNowPlaying() {
     titleNode.textContent = track.title || "En vivo";
     remixNode.textContent = track.remix || "";
     remixNode.hidden = !track.remix;
-    statusNode.textContent = "En vivo";
+    statusNode.textContent = "Al aire";
+    statusDotNode.classList.add("is-live");
+    renderRecent(stream, currentTitle);
     void refreshArtwork(track);
   } catch {
-    statusNode.textContent = "Reproductor en vivo";
+    statusNode.textContent = "Sin información de la señal";
+    statusDotNode.classList.remove("is-live");
+    artistNode.textContent = "Cartagena Colombia Radio";
+    titleNode.textContent = "Radio en línea";
+    remixNode.hidden = true;
+    recentNode.hidden = true;
+    artworkLinkNode.hidden = true;
+    placeholderNode.hidden = false;
+    lastArtworkKey = "";
   }
 }
 

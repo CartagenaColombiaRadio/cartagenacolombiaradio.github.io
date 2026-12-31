@@ -3,93 +3,126 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#11151b">
+  <meta name="theme-color" content="#0a2590">
   <meta name="description" content="Cartagena Colombia Radio: música, mezclas y El Mix con Willy Laza, en vivo desde Cartagena.">
   <title>Cartagena Colombia Radio | El Mix con Willy Laza</title>
-  <link rel="stylesheet" href="styles.css?v=album-card-design-4">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@75..125,400..900&display=swap">
+  <link rel="stylesheet" href="styles.css?v=station-redesign-1">
 </head>
 <body>
-  <div class="page-shell">
-    <header class="topbar">
-      <a class="brand" href="#" aria-label="Willy Laza Radio, inicio">
+  <a class="skip-link" href="#escuchar">Ir al reproductor</a>
+
+  <div class="hero-wrap">
+    <img class="hero-photo" src="assets/img/portada-calle-azul.jpg" alt="" width="1764" height="764" fetchpriority="high">
+
+    <header class="topbar shell">
+      <a class="brand" href="#" aria-label="Cartagena Colombia Radio, inicio">
         <span class="brand-mark" aria-hidden="true">CCR</span>
-        <span class="brand-copy">
-          <strong>CARTAGENA COLOMBIA RADIO</strong>
-          <small>RADIO · MÚSICA · CULTURA</small>
-        </span>
+        <span class="brand-name">Cartagena<br>Colombia Radio</span>
       </a>
-      <span class="top-tag"><span class="live-dot"></span> TRANSMISIONES EN VIVO</span>
+      <nav class="nav" aria-label="Principal">
+        <a href="#el-mix">El Mix</a>
+        <a href="#cartagena">Cartagena</a>
+        <a class="nav-listen" href="#escuchar">Escuchar</a>
+      </nav>
     </header>
 
-    <main>
-      <section class="hero">
-        <div class="hero-copy">
-          <p class="eyebrow">TU ESPACIO MUSICAL</p>
-          <h1>La música<br><em>no se detiene.</em></h1>
-          <p class="intro">Mezclas, recuerdos y canciones para disfrutar desde Cartagena, Colombia. Conéctate a nuestras transmisiones.</p>
-          <div class="stream-player" aria-label="Reproductor en vivo de Cartagena Colombia Radio">
-            <section class="now-playing-overlay" aria-live="polite" aria-label="Canción actual">
-              <p class="now-playing-kicker">AHORA SUENA</p>
-              <div class="now-playing-disc" id="now-playing-placeholder" aria-hidden="true">♫</div>
-              <a class="now-playing-artwork" id="now-playing-artwork-link" target="_blank" rel="noopener noreferrer" hidden>
-                <img id="now-playing-artwork" alt="" width="88" height="88">
-                <span>Ver en Apple Music</span>
-              </a>
-              <p class="now-playing-artist" id="now-playing-artist">Conectando…</p>
-              <p class="now-playing-title" id="now-playing-title">Buscando canción</p>
-              <p class="now-playing-remix" id="now-playing-remix" hidden></p>
-              <p class="now-playing-status"><span class="now-playing-dot"></span><span id="now-playing-status">Esperando señal</span></p>
-            </section>
-            <div data-type="newStreamPlayer" data-publicToken="d9d503d1-201f-4764-857e-fbabce0c17d1" data-theme="light" data-color="e81e4d" data-channelId="" data-rendered="false" class="cstrEmbed">
+    <section class="hero shell">
+      <div class="hero-copy">
+        <h1>La música <em>no se detiene.</em></h1>
+        <p class="intro">Mezclas, recuerdos y canciones para disfrutar desde Cartagena, Colombia. Conéctate a nuestras transmisiones.</p>
+      </div>
+
+      <div class="player" id="escuchar" role="region" aria-label="Reproductor en vivo de Cartagena Colombia Radio">
+        <p class="player-status"><span class="status-dot" id="status-dot"></span><span id="now-playing-status">Esperando señal</span></p>
+
+        <div class="track" aria-live="polite" aria-label="Canción actual">
+          <div class="track-cover">
+            <div class="track-placeholder" id="now-playing-placeholder" aria-hidden="true">CCR</div>
+            <a class="track-artwork" id="now-playing-artwork-link" target="_blank" rel="noopener noreferrer" hidden>
+              <img id="now-playing-artwork" alt="" width="136" height="136">
+              <span>Ver en Apple Music</span>
+            </a>
+          </div>
+          <div class="track-text">
+            <p class="track-title" id="now-playing-title">Buscando canción</p>
+            <p class="track-artist" id="now-playing-artist">Conectando…</p>
+            <p class="track-remix" id="now-playing-remix" hidden></p>
+          </div>
+        </div>
+
+        <!-- Widget oficial de Caster.fm: los tres enlaces internos son obligatorios para que cargue. -->
+        <div class="caster-bar">
+          <div class="caster-frame">
+            <div data-type="newStreamPlayer" data-publicToken="d9d503d1-201f-4764-857e-fbabce0c17d1" data-theme="light" data-color="c8261b" data-channelId="" data-rendered="false" class="cstrEmbed">
               <a href="https://www.caster.fm">Shoutcast Hosting</a>
               <a href="https://www.caster.fm">Stream Hosting</a>
               <a href="https://www.caster.fm">Radio Server Hosting</a>
             </div>
-            <script src="https://cdn.cloud.caster.fm/widgets/embed.js"></script>
-          </div>
-          <p class="helper">Presiona reproducir para escuchar. El audio está disponible mientras la transmisión esté al aire.</p>
-        </div>
-        <div class="hero-art" aria-label="Gráfico decorativo de un disco de vinilo">
-          <div class="vinyl">
-            <div class="grooves"></div>
-            <div class="label">
-              <span class="label-small">WILLY LAZA</span>
-              <span class="label-main">EL MIX</span>
-              <span class="label-line"></span>
-              <span class="label-small">RADIO SESSION</span>
-            </div>
-          </div>
-          <div class="art-caption"><span>01</span> CARTAGENA · COLOMBIA · RADIO</div>
-        </div>
-      </section>
-
-      <section class="show-card">
-        <div class="show-index">PROGRAMA DESTACADO <span>01 / 01</span></div>
-        <div class="show-content">
-          <div class="show-symbol" aria-hidden="true">♫</div>
-          <div class="show-text">
-            <p class="eyebrow">JUEVES A DOMINGO · NOCHES</p>
-            <h2>EL MIX</h2>
-            <p>Una selección musical programada y mezclada por Willy Laza.</p>
-          </div>
-          <div class="host">
-            <small>CONDUCE Y MEZCLA</small>
-            <strong>Willy Laza</strong>
           </div>
         </div>
-      </section>
+        <script src="https://cdn.cloud.caster.fm/widgets/embed.js"></script>
 
-      <section class="notice">
-        <span class="notice-icon">i</span>
-        <p><strong>¿No está sonando?</strong> Comprueba que la transmisión de Caster.fm esté On Air y vuelve a presionar reproducir.</p>
-      </section>
-    </main>
-
-    <footer>
-      <span>© <span id="year"></span> CARTAGENA COLOMBIA RADIO</span>
-      <span>HECHO PARA COMPARTIR MÚSICA</span>
-    </footer>
+        <div class="recent" id="recent" hidden>
+          <h2>Sonó hace poco</h2>
+          <ol id="recent-list"></ol>
+        </div>
+      </div>
+    </section>
   </div>
-  <script src="script.js?v=artwork-apple-2"></script>
+
+  <main>
+    <section class="mix" id="el-mix">
+      <img class="mix-photo" src="assets/img/el-mix-mezcladora.jpg" alt="Manos de un DJ sobre una mezcladora iluminada en rojo" width="1300" height="867" loading="lazy">
+      <div class="mix-copy">
+        <h2>El Mix</h2>
+        <p class="mix-host">con Willy Laza</p>
+        <p class="mix-text">Una selección musical programada y mezclada por Willy Laza.</p>
+        <div class="schedule">
+          <p>Jueves a domingo, en las noches</p>
+          <ul aria-hidden="true">
+            <li>Lun</li><li>Mar</li><li>Mié</li><li class="on">Jue</li><li class="on">Vie</li><li class="on">Sáb</li><li class="on">Dom</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="city shell" id="cartagena">
+      <div class="city-copy">
+        <h2>Radio, música y cultura desde Cartagena</h2>
+        <p>Hecho para compartir música, estés en la ciudad o lejos de ella.</p>
+      </div>
+      <img class="city-wide" src="assets/img/bahia-bocagrande.jpg" alt="Edificios de Bocagrande vistos desde la bahía de Cartagena" width="1300" height="582" loading="lazy">
+      <img class="city-side" src="assets/img/fachadas-cartagena.jpg" alt="Fachadas coloniales de colores en una calle de Cartagena" width="1300" height="867" loading="lazy">
+    </section>
+
+    <section class="help">
+      <div class="shell">
+        <h2>¿No está sonando?</h2>
+        <p>El audio está disponible mientras la transmisión esté al aire. Presiona <strong>Play</strong> en el reproductor y, si no escuchas nada, espera un momento y vuelve a intentarlo.</p>
+        <a href="#escuchar">Ir al reproductor</a>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="shell">
+      <p class="footer-name">Cartagena Colombia Radio</p>
+      <p>© <span id="year"></span> Cartagena Colombia Radio</p>
+      <details>
+        <summary>Créditos de las fotografías</summary>
+        <p>Imágenes de Wikimedia Commons, recortadas y redimensionadas.</p>
+        <ul>
+          <li><a href="https://commons.wikimedia.org/wiki/File:Cartagena,_Colombia_(5049256137).jpg">Calle de Cartagena</a>, Pedro Szekely, <a href="https://creativecommons.org/licenses/by/2.0">CC BY 2.0</a></li>
+          <li><a href="https://commons.wikimedia.org/wiki/File:DFC_5183_Hands-on_mixing_a_DJ_tweaks_levels_and_cues_glowing_controls_on_a_Pioneer_DJ_mixer_under_red_club_lights.jpg">Mezcladora</a>, PattayaPatrol, <a href="https://creativecommons.org/licenses/by-sa/4.0">CC BY-SA 4.0</a></li>
+          <li><a href="https://commons.wikimedia.org/wiki/File:Colombia,_Cartagena,_Castillogrande_Lighthouse_and_Bocagrande%27s_Skyline.jpg">Bahía y Bocagrande</a>, Dr. Thomas Liptak, <a href="https://creativecommons.org/licenses/by-sa/4.0">CC BY-SA 4.0</a></li>
+          <li><a href="https://commons.wikimedia.org/wiki/File:A_Colorful_Side_Street_View_Cartagena_Postcards_(168852045).jpeg">Fachadas de colores</a>, Dave Gonzalez, <a href="https://creativecommons.org/licenses/by/3.0">CC BY 3.0</a></li>
+        </ul>
+      </details>
+    </div>
+  </footer>
+  <script src="script.js?v=station-redesign-1"></script>
 </body>
 </html>
