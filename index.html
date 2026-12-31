@@ -6,7 +6,7 @@
   <meta name="theme-color" content="#11151b">
   <meta name="description" content="Cartagena Colombia Radio: música, mezclas y El Mix con Willy Laza, en vivo desde Cartagena.">
   <title>Cartagena Colombia Radio | El Mix con Willy Laza</title>
-  <link rel="stylesheet" href="styles.css?v=controls-sibling-2">
+  <link rel="stylesheet" href="styles.css?v=artwork-apple-1">
 </head>
 <body>
   <div class="page-shell">
@@ -30,7 +30,11 @@
           <div class="stream-player" aria-label="Reproductor en vivo de Cartagena Colombia Radio">
             <section class="now-playing-overlay" aria-live="polite" aria-label="Canción actual">
               <p class="now-playing-kicker">AHORA SUENA</p>
-              <div class="now-playing-disc" aria-hidden="true">♫</div>
+              <div class="now-playing-disc" id="now-playing-placeholder" aria-hidden="true">♫</div>
+              <a class="now-playing-artwork" id="now-playing-artwork-link" target="_blank" rel="noopener noreferrer" hidden>
+                <img id="now-playing-artwork" alt="" width="88" height="88">
+                <span>Ver en Apple Music</span>
+              </a>
               <p class="now-playing-artist" id="now-playing-artist">Conectando…</p>
               <p class="now-playing-title" id="now-playing-title">Buscando canción</p>
               <p class="now-playing-remix" id="now-playing-remix" hidden></p>
@@ -86,6 +90,6 @@
       <span>HECHO PARA COMPARTIR MÚSICA</span>
     </footer>
   </div>
-  <script src="script.js?v=controls-sibling-1"></script>
+  <script src="script.js?v=artwork-apple-1"></script>
 </body>
 </html>

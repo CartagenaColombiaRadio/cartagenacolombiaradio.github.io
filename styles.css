@@ -23,6 +23,10 @@ h1 em{font-style:normal;color:var(--accent)}
 .now-playing-overlay{position:absolute;z-index:2;inset:0 0 110px;display:flex;flex-direction:column;align-items:center;justify-content:center;overflow:hidden;padding:12px 22px;border-radius:10px 10px 0 0;background:#fff;color:#11151b;text-align:center;box-shadow:0 2px 12px rgba(0,0,0,.14)}
 .now-playing-kicker{margin:0 0 8px;color:#8b9299;font-size:9px;font-weight:700;letter-spacing:2px}
 .now-playing-disc{width:68px;height:68px;display:grid;place-items:center;margin-bottom:8px;border:5px solid #252a30;border-radius:50%;background:radial-gradient(circle,#f1a45e,#c86b2e 68%,#242a30 70%);color:#211914;font-size:28px}
+.now-playing-artwork{display:flex;flex-direction:column;align-items:center;gap:4px;margin:0 0 8px;color:#8b9299;text-decoration:none;font-size:8px;font-weight:600;letter-spacing:.3px}
+.now-playing-artwork[hidden]{display:none}
+.now-playing-artwork img{width:82px;height:82px;object-fit:cover;border-radius:8px;box-shadow:0 2px 8px rgba(0,0,0,.18)}
+.now-playing-artwork:hover{color:#c9163c}
 .now-playing-artist{max-width:100%;margin:0;font:700 clamp(18px,4.5vw,25px)/1.2 'Space Grotesk',sans-serif;overflow-wrap:anywhere}
 .now-playing-title{max-width:100%;margin:3px 0 0;color:#4f5963;font-size:16px;line-height:1.3;overflow-wrap:anywhere}
 .now-playing-remix{margin:6px 0 0;padding:4px 9px;border:1px solid rgba(232,30,77,.28);border-radius:999px;color:#c9163c;font-size:11px;font-weight:700}

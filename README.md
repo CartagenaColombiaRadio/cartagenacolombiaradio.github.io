@@ -6,7 +6,7 @@ Sitio estático publicado con GitHub Pages. El audio se distribuye desde Caster.
 
 - `index.html`: página principal y widget en vivo de Caster.fm.
 - `styles.css`: diseño y adaptación a pantallas pequeñas.
-- `script.js`: año dinámico y lectura del estado público de Caster.fm para separar artista, título y remix.
+- `script.js`: año dinámico, lectura del estado público de Caster.fm y búsqueda de carátula por coincidencia exacta en el catálogo de Apple.
 
 ## Reproductor y transmisión
 
@@ -15,5 +15,6 @@ Sitio estático publicado con GitHub Pages. El audio se distribuye desde Caster.
 - La transmisión actual usa BUTT con MP3 a un máximo de 96 Kbps, de acuerdo con el plan gratuito.
 - GitHub Pages aloja la página; Caster.fm recibe el audio de BUTT y lo distribuye a los oyentes.
 - La tarjeta «Ahora suena» consulta `admin/publicstats.json` por HTTPS cada 15 segundos. Se verificó desde el origen de GitHub Pages que la respuesta fue HTTP 200 y permitió CORS (`*`).
-- Esta copia de trabajo superpone la tarjeta sobre la zona de metadatos del widget y deja visible su franja inferior de reproducción. Hay que revisar el encuadre del widget en escritorio y móvil antes de publicar.
+- La tarjeta usa el artista, título y remix del stream. Cuando Apple devuelve una coincidencia exacta, presenta su carátula y un enlace al registro de Apple Music; si no encuentra coincidencia, conserva el icono de la emisora.
+- El reproductor sigue siendo el widget oficial de Caster.fm; su enlace directo exige autenticación en el plan gratuito.
 - Este borrador no modifica la página publicada ni contiene credenciales privadas.
