@@ -46,7 +46,7 @@ async function refreshNowPlaying() {
     const track = splitTrack(currentTitle);
     artistNode.textContent = track.artist || "Cartagena Colombia Radio";
     titleNode.textContent = track.title || "En vivo";
-    remixNode.textContent = track.remix ? `Remix · ${track.remix}` : "";
+    remixNode.textContent = track.remix || "";
     remixNode.hidden = !track.remix;
     statusNode.textContent = "En vivo";
   } catch {
