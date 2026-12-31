@@ -17,11 +17,12 @@ body{margin:0;background:radial-gradient(ellipse at 78% 18%,rgba(229,138,67,.10)
 h1{font:600 clamp(48px,6.5vw,76px)/.99 'Space Grotesk',sans-serif;letter-spacing:-4px;margin:0 0 24px}
 h1 em{font-style:normal;color:var(--accent)}
 .intro{font-size:16px;line-height:1.75;color:#b5bec7;max-width:455px;margin:0 0 24px}
-.stream-player{position:relative;width:min(100%,440px);height:350px;overflow:hidden;border-radius:10px;background:#f4f5f6}
+.stream-player{position:relative;width:min(100%,440px);height:410px;overflow:hidden;border-radius:10px;background:#f4f5f6}
 .stream-player .cstrEmbed{position:absolute;z-index:0;inset:0;width:100%;height:100%}
 .stream-player iframe{position:absolute;z-index:0;inset:0;width:100%;height:100%}
-.now-playing-overlay{position:absolute;z-index:2;inset:0 0 110px;display:flex;flex-direction:column;align-items:center;justify-content:center;overflow:hidden;padding:12px 22px;border-radius:10px 10px 0 0;background:#fff;color:#11151b;text-align:center;box-shadow:0 2px 12px rgba(0,0,0,.14)}
+.now-playing-overlay{position:absolute;z-index:2;inset:0 0 170px;display:flex;flex-direction:column;align-items:center;justify-content:center;overflow:hidden;padding:12px 22px;border-radius:10px 10px 0 0;background:#fff;color:#11151b;text-align:center;box-shadow:0 2px 12px rgba(0,0,0,.14)}
 .now-playing-kicker{margin:0 0 8px;color:#8b9299;font-size:9px;font-weight:700;letter-spacing:2px}
+.now-playing-disc[hidden]{display:none}
 .now-playing-disc{width:68px;height:68px;display:grid;place-items:center;margin-bottom:8px;border:5px solid #252a30;border-radius:50%;background:radial-gradient(circle,#f1a45e,#c86b2e 68%,#242a30 70%);color:#211914;font-size:28px}
 .now-playing-artwork{display:flex;flex-direction:column;align-items:center;gap:4px;margin:0 0 8px;color:#8b9299;text-decoration:none;font-size:8px;font-weight:600;letter-spacing:.3px}
 .now-playing-artwork[hidden]{display:none}
