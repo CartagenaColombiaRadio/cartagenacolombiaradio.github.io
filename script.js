@@ -8,7 +8,7 @@ const statusNode = document.getElementById("now-playing-status");
 
 function getCurrentStream(data) {
   const stats = Array.isArray(data)
-    ? data.find((entry) => entry?.name === "icestats")
+    ? data.find((entry) => entry?.source) ?? data.find((entry) => entry?.name === "icestats")
     : data;
   const sources = stats?.source;
   if (Array.isArray(sources)) return sources[0] ?? null;
