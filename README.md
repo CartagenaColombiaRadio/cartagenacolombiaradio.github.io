@@ -1,16 +1,16 @@
-# Cartagena Colombia Radio — borrador de integración Caster.fm
+# Cartagena Colombia Radio
 
-Esta copia propone reemplazar el enlace que abría VirtualDJ por el widget HTML5 de Caster.fm dentro de la página.
+Sitio estático publicado con GitHub Pages. El audio se distribuye desde Caster.fm y el reproductor HTML5 está integrado en la página principal.
 
 ## Archivos
 
-- `index.html`: añade el reproductor de Caster.fm y actualiza los textos de ayuda.
-- `styles.css`: conserva el diseño existente y define el espacio responsivo del reproductor.
-- `script.js`: conserva la actualización del año del pie de página.
+- `index.html`: página principal y widget en vivo de Caster.fm.
+- `styles.css`: diseño y adaptación a pantallas pequeñas.
+- `script.js`: año dinámico en el pie de página.
 
-## Notas
+## Reproductor y transmisión
 
-- El widget usa el token público y carga el reproductor desde `cdn.cloud.caster.fm` por HTTPS.
-- Los oyentes deben pulsar reproducir; el navegador normalmente no permite audio automático.
-- El plan gratuito de Caster.fm permite hasta 96 Kbps. BUTT debe seguir transmitiendo MP3 a 96 Kbps o menos.
-- Este borrador no modifica ni publica el repositorio de GitHub Pages.
+- El widget usa el token público de Caster.fm y carga el reproductor desde `cdn.cloud.caster.fm` por HTTPS.
+- El oyente debe pulsar reproducir; el navegador normalmente bloquea el audio automático.
+- La transmisión actual usa BUTT con MP3 a un máximo de 96 Kbps, de acuerdo con el plan gratuito.
+- GitHub Pages aloja la página; Caster.fm recibe el audio de BUTT y lo distribuye a los oyentes.
